@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="recurring_timesheet.recurring" resname="recurring_timesheet.recurring">
+        <source>recurring_timesheet.recurring</source>
+        <target>Wiederkehrend</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.help" resname="recurring_timesheet.help">
+        <source>recurring_timesheet.help</source>
+        <target>Erzeugt automatisch eine neue Buchung im angegebenen Intervall. Vorlage ist immer die letzte Buchung der Serie: Änderungen daran gelten für alle folgenden Buchungen. Zum Beenden der Serie den Haken an der letzten Buchung entfernen.</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.interval" resname="recurring_timesheet.interval">
+        <source>recurring_timesheet.interval</source>
+        <target>Wiederholen alle</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.day" resname="recurring_timesheet.unit.day">
+        <source>recurring_timesheet.unit.day</source>
+        <target>Tag(e)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.week" resname="recurring_timesheet.unit.week">
+        <source>recurring_timesheet.unit.week</source>
+        <target>Woche(n)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.month" resname="recurring_timesheet.unit.month">
+        <source>recurring_timesheet.unit.month</source>
+        <target>Monat(e)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.year" resname="recurring_timesheet.unit.year">
+        <source>recurring_timesheet.unit.year</source>
+        <target>Jahr(e)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

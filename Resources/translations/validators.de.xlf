@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="validators.en.xlf">
+    <body>
+      <trans-unit id="recurring_timesheet.end_required" resname="recurring_timesheet.end_required">
+        <source>recurring_timesheet.end_required</source>
+        <target>Eine wiederkehrende Buchung benötigt eine Endzeit.</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.interval_invalid" resname="recurring_timesheet.interval_invalid">
+        <source>recurring_timesheet.interval_invalid</source>
+        <target>Das Wiederholungsintervall muss zwischen 1 und 30 Tagen, Wochen, Monaten oder Jahren liegen.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

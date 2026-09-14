@@ -1,0 +1,68 @@
+{
+    "name": "svenkrefeld/kimai-recurring-timesheet-bundle",
+    "description": "Recurring timesheets for Kimai: mark a timesheet as recurring and let a daily cron job create the follow-up entries.",
+    "homepage": "https://github.com/svenkrefeld/RecurringTimesheetBundle",
+    "type": "kimai-plugin",
+    "version": "1.0.0",
+    "keywords": [
+        "kimai",
+        "kimai-plugin",
+        "recurring",
+        "timesheet"
+    ],
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Sven Krefeld",
+            "email": "info@svenkrefeld.de",
+            "homepage": "https://svenkrefeld.de"
+        }
+    ],
+    "extra": {
+        "kimai": {
+            "require": 23600,
+            "version": "1.0.0",
+            "name": "Recurring Timesheets"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "KimaiPlugin\\RecurringTimesheetBundle\\": ""
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/flex": false,
+            "symfony/runtime": false
+        },
+        "platform": {
+            "php": "8.2"
+        },
+        "preferred-install": {
+            "*": "dist"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "codestyle": "vendor/bin/php-cs-fixer fix --dry-run --verbose --show-progress=none",
+        "codestyle-fix": "vendor/bin/php-cs-fixer fix",
+        "codestyle-check": "vendor/bin/php-cs-fixer fix --dry-run --verbose --using-cache=no --show-progress=none --format=checkstyle",
+        "phpstan": "vendor/bin/phpstan analyse . --configuration=phpstan.neon",
+        "test": "vendor/bin/phpunit",
+        "linting": [
+            "composer validate --strict --no-check-version",
+            "@codestyle-check",
+            "@phpstan"
+        ]
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "kimai/kimai": "dev-main",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-doctrine": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^10.0"
+    }
+}

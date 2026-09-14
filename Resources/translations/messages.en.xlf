@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="recurring_timesheet.recurring" resname="recurring_timesheet.recurring">
+        <source>recurring_timesheet.recurring</source>
+        <target>Recurring</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.help" resname="recurring_timesheet.help">
+        <source>recurring_timesheet.help</source>
+        <target>Automatically creates a new entry in the given interval. The latest entry of the series is always used as template, so edit that one to change future entries. Untick it on the latest entry to stop the series.</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.interval" resname="recurring_timesheet.interval">
+        <source>recurring_timesheet.interval</source>
+        <target>Repeat every</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.day" resname="recurring_timesheet.unit.day">
+        <source>recurring_timesheet.unit.day</source>
+        <target>Day(s)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.week" resname="recurring_timesheet.unit.week">
+        <source>recurring_timesheet.unit.week</source>
+        <target>Week(s)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.month" resname="recurring_timesheet.unit.month">
+        <source>recurring_timesheet.unit.month</source>
+        <target>Month(s)</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.unit.year" resname="recurring_timesheet.unit.year">
+        <source>recurring_timesheet.unit.year</source>
+        <target>Year(s)</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Unit tests, no database needed: composer test (or vendor/bin/phpunit -c var/plugins/RecurringTimesheetBundle/phpunit.xml.dist from the Kimai root).
+     Integration tests: see phpunit.integration.xml.dist -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true">
+  <testsuites>
+    <testsuite name="RecurringTimesheetBundle">
+      <directory>tests</directory>
+      <!-- integration tests extend Kimai test classes, which are not part of the composer package -->
+      <exclude>tests/Integration</exclude>
+    </testsuite>
+  </testsuites>
+  <groups>
+    <exclude>
+      <group>integration</group>
+    </exclude>
+  </groups>
+</phpunit>

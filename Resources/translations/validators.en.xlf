@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="validators.en.xlf">
+    <body>
+      <trans-unit id="recurring_timesheet.end_required" resname="recurring_timesheet.end_required">
+        <source>recurring_timesheet.end_required</source>
+        <target>A recurring timesheet needs an end time.</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.interval_invalid" resname="recurring_timesheet.interval_invalid">
+        <source>recurring_timesheet.interval_invalid</source>
+        <target>The recurrence interval must be between 1 and 30 days, weeks, months or years.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

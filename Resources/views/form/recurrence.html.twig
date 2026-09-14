@@ -1,0 +1,18 @@
+{#
+    Form theme for the RecurrenceIntervalType: the label is rendered once by the surrounding form_row,
+    the two inputs share the row 50/50.
+#}
+{% block recurrence_interval_widget -%}
+    <div {{ block('widget_container_attributes') }}>
+        <div class="row g-2">
+            <div class="col-6">
+                {{- form_widget(form.amount) -}}
+                {{- form_errors(form.amount) -}}
+            </div>
+            <div class="col-6">
+                {{- form_widget(form.unit) -}}
+                {{- form_errors(form.unit) -}}
+            </div>
+        </div>
+    </div>
+{%- endblock recurrence_interval_widget %}

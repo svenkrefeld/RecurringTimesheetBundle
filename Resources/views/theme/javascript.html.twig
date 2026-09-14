@@ -1,0 +1,51 @@
+{# Shows the "Repeat every" row only while the "Recurring" switch is checked. Works for full pages and modal forms. #}
+<script id="recurring-timesheet-toggle">
+(function () {
+    'use strict';
+
+    var CHECKBOX = 'input[name$="[metaFields][recurring][value]"]';
+    var ROW = '[class*="_row_metaFields_recurring_interval"]';
+
+    function sync(checkbox) {
+        var form = checkbox.form;
+        if (form === null) {
+            return;
+        }
+        var rows = form.querySelectorAll(ROW);
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].classList.toggle('d-none', !checkbox.checked);
+        }
+    }
+
+    function syncAll(root) {
+        if (typeof root.querySelectorAll !== 'function') {
+            return;
+        }
+        var boxes = root.querySelectorAll(CHECKBOX);
+        for (var i = 0; i < boxes.length; i++) {
+            sync(boxes[i]);
+        }
+    }
+
+    document.addEventListener('change', function (event) {
+        var target = event.target;
+        if (target instanceof Element && target.matches(CHECKBOX)) {
+            sync(target);
+        }
+    });
+
+    // forms loaded into the modal (create, edit, duplicate, validation errors) are inserted via innerHTML
+    new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+            var added = mutations[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+                if (added[j].nodeType === 1) {
+                    syncAll(added[j]);
+                }
+            }
+        }
+    }).observe(document.documentElement, {childList: true, subtree: true});
+
+    syncAll(document);
+})();
+</script>

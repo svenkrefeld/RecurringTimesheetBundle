@@ -1,0 +1,8 @@
+# Integration tests only, run from the Kimai root:
+# vendor/bin/phpstan analyse -c var/plugins/RecurringTimesheetBundle/phpstan.integration.neon
+includes:
+    - phpstan.common.neon
+
+parameters:
+    paths:
+        - tests/Integration

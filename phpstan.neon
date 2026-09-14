@@ -1,0 +1,13 @@
+# Standalone:      composer install && composer phpstan
+# Inside Kimai:    vendor/bin/phpstan analyse -c var/plugins/RecurringTimesheetBundle/phpstan.neon
+includes:
+    - phpstan.common.neon
+
+parameters:
+    paths:
+        - .
+    excludePaths:
+        - vendor/(?)
+        - Resources/(?)
+        # extends Kimai test classes, which are only available inside a Kimai checkout: see phpstan.integration.neon
+        - tests/Integration/(?)
