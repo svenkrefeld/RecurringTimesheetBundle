@@ -3,7 +3,7 @@
     "description": "Recurring timesheets for Kimai: mark a timesheet as recurring and let a daily cron job create the follow-up entries.",
     "homepage": "https://github.com/svenkrefeld/RecurringTimesheetBundle",
     "type": "kimai-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": [
         "kimai",
         "kimai-plugin",
@@ -21,7 +21,7 @@
     "extra": {
         "kimai": {
             "require": 23600,
-            "version": "1.0.0",
+            "version": "1.0.1",
             "name": "Recurring Timesheets"
         }
     },

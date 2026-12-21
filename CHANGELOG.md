@@ -1,3 +1,8 @@
+## Version 1.0.1
+
+- Fix: the cron job failed with "You are not allowed to create this timesheet record", because the command runs without a logged-in user. Entries are now created as the owner of the series, with the owner's permissions.
+- `--dry-run` now also checks the create permission
+
 ## Version 1.0.0
 
 Compatibility: requires minimum Kimai 2.36.0

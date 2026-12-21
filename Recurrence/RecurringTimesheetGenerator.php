@@ -14,13 +14,18 @@ use App\Timesheet\TimesheetService;
 use App\Validator\Constraints\TimesheetFutureTimes;
 use App\Validator\ValidationFailedException;
 use KimaiPlugin\RecurringTimesheetBundle\Repository\RecurringTimesheetRepository;
+use KimaiPlugin\RecurringTimesheetBundle\Security\RunAsUser;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 /**
  * Creates the due occurrences of every active series.
  *
  * The template for each new entry is always the latest entry of the series, so any change made
  * to the latest booking (description, duration, project, interval ...) carries over to the next one.
+ *
+ * Entries are created as the owner of the series, so Kimai's permission checks apply as if the
+ * owner created them (the cron job itself has no logged-in user).
  */
 final class RecurringTimesheetGenerator
 {
@@ -34,6 +39,8 @@ final class RecurringTimesheetGenerator
         private readonly TimesheetService $timesheetService,
         private readonly NextOccurrenceFactory $factory,
         private readonly LoggerInterface $logger,
+        private readonly RunAsUser $runAsUser,
+        private readonly AuthorizationCheckerInterface $auth,
     ) {
     }
 
@@ -73,19 +80,26 @@ final class RecurringTimesheetGenerator
             try {
                 $userNow = $now->setTimezone(new \DateTimeZone($user->getTimezone()));
 
-                while ($created < self::MAX_OCCURRENCES_PER_RUN) {
-                    $next = $this->factory->create($current, $settings, $userNow);
-                    if ($next === null) {
-                        break;
-                    }
+                $this->runAsUser->run($user, function () use ($settings, $userNow, $dryRun, &$created, &$current): void {
+                    while ($created < self::MAX_OCCURRENCES_PER_RUN) {
+                        $next = $this->factory->create($current, $settings, $userNow);
+                        if ($next === null) {
+                            break;
+                        }
 
-                    if (!$dryRun) {
-                        $this->timesheetService->saveTimesheet($next);
-                    }
+                        if ($dryRun) {
+                            // same permission check as TimesheetService::saveTimesheet(), so a dry run reveals it
+                            if (!$this->auth->isGranted('create', $next)) {
+                                throw new \RuntimeException('You are not allowed to create this timesheet record');
+                            }
+                        } else {
+                            $this->timesheetService->saveTimesheet($next);
+                        }
 
-                    $created++;
-                    $current = $next;
-                }
+                        $created++;
+                        $current = $next;
+                    }
+                });
             } catch (ValidationFailedException $ex) {
                 $error = $this->formatValidationErrors($ex);
             } catch (\Throwable $ex) {
