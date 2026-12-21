@@ -24,6 +24,8 @@ enum RecurrenceUnit: string
     /** value format: "<amount> <unit>", e.g. "2 week" */
     public const META_INTERVAL = 'recurring_interval';
     public const META_SERIES = 'recurring_series';
+    /** optional description template for generated entries, see DescriptionRenderer */
+    public const META_DESCRIPTION = 'recurring_description';
 
     public const MIN_INTERVAL = 1;
     public const MAX_INTERVAL = 30;

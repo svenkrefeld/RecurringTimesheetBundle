@@ -19,6 +19,7 @@ use KimaiPlugin\RecurringTimesheetBundle\Recurrence\RecurrenceSettings;
 use KimaiPlugin\RecurringTimesheetBundle\Recurrence\RecurrenceUnit;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\Regex;
 
@@ -63,13 +64,22 @@ final class MetaFieldSubscriber implements EventSubscriberInterface
             ->setOrder(1001)
             ->setIsVisible(false);
 
+        $description = (new TimesheetMeta())
+            ->setName(RecurrenceUnit::META_DESCRIPTION)
+            ->setLabel('recurring_timesheet.description')
+            ->setType(TextareaType::class)
+            ->setOptions(['required' => false, 'help' => 'recurring_timesheet.description_help', 'attr' => ['rows' => 2]])
+            ->addConstraint(new Length(max: 500))
+            ->setOrder(1002)
+            ->setIsVisible(false);
+
         $series = (new TimesheetMeta())
             ->setName(RecurrenceUnit::META_SERIES)
             ->setType(HiddenType::class)
             ->setOptions(['label' => false])
             ->addConstraint(new Length(max: 36))
             ->addConstraint(new Regex('/^[a-f0-9-]*$/'))
-            ->setOrder(1002)
+            ->setOrder(1003)
             ->setIsVisible(false);
 
         // sensible default for brand new entries
@@ -79,6 +89,7 @@ final class MetaFieldSubscriber implements EventSubscriberInterface
 
         $timesheet->setMetaField($recurring);
         $timesheet->setMetaField($interval);
+        $timesheet->setMetaField($description);
         $timesheet->setMetaField($series);
     }
 

@@ -23,6 +23,7 @@ use KimaiPlugin\RecurringTimesheetBundle\EventSubscriber\SeriesSubscriber;
 use KimaiPlugin\RecurringTimesheetBundle\Recurrence\RecurrenceSettings;
 use KimaiPlugin\RecurringTimesheetBundle\Recurrence\RecurrenceUnit;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
 /**
  * @covers \KimaiPlugin\RecurringTimesheetBundle\EventSubscriber\SeriesSubscriber
@@ -129,7 +130,7 @@ class SubscriberTest extends TestCase
 
         $sut->loadTimesheetMeta(new TimesheetMetaDefinitionEvent($timesheet));
 
-        self::assertCount(3, $timesheet->getMetaFields());
+        self::assertCount(4, $timesheet->getMetaFields());
         $recurring = $timesheet->getMetaField(RecurrenceUnit::META_RECURRING);
         self::assertNotNull($recurring);
         self::assertSame(YesNoType::class, $recurring->getType());
@@ -141,6 +142,12 @@ class SubscriberTest extends TestCase
         self::assertSame(1, $settings->getInterval());
         self::assertSame(RecurrenceUnit::WEEK, $settings->getUnit());
         self::assertNull($settings->getSeries());
+        self::assertNull($settings->getDescriptionTemplate());
+
+        $description = $timesheet->getMetaField(RecurrenceUnit::META_DESCRIPTION);
+        self::assertNotNull($description);
+        self::assertFalse($description->isVisible(), 'description template is not shown in listings');
+        self::assertSame(TextareaType::class, $description->getType(), 'multi-line descriptions need a textarea');
 
         foreach ($timesheet->getMetaFields() as $meta) {
             self::assertTrue($meta->isDefined(), $meta->getName() . ' must have a form type');

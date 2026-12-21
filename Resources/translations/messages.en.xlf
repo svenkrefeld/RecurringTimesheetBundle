@@ -14,6 +14,14 @@
         <source>recurring_timesheet.interval</source>
         <target>Repeat every</target>
       </trans-unit>
+      <trans-unit id="recurring_timesheet.description" resname="recurring_timesheet.description">
+        <source>recurring_timesheet.description</source>
+        <target>Description of follow-up entries</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.description_help" resname="recurring_timesheet.description_help">
+        <source>recurring_timesheet.description_help</source>
+        <target>Optional. Used as description of every generated entry, placeholders refer to the period of that entry: {start} and {end} (month and year, e.g. "July 2026"), {start_date} and {end_date} (full date), {month}, {year}. Example: "{start} - {end}". Leave empty to copy the description unchanged.</target>
+      </trans-unit>
       <trans-unit id="recurring_timesheet.unit.day" resname="recurring_timesheet.unit.day">
         <source>recurring_timesheet.unit.day</source>
         <target>Day(s)</target>

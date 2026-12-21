@@ -38,6 +38,15 @@ final class OccurrenceCalculator
     }
 
     /**
+     * Last day of the period an occurrence covers: the day before the following occurrence.
+     * E.g. begin 2026-07-01 with "6 month" -> 2026-12-31.
+     */
+    public function periodEnd(\DateTimeInterface $begin, int $interval, RecurrenceUnit $unit): \DateTimeImmutable
+    {
+        return $this->nextBegin($begin, $interval, $unit)->modify('-1 day');
+    }
+
+    /**
      * Calculates the end of the next occurrence: same duration (in seconds) as the template.
      */
     public function nextEnd(\DateTimeInterface $begin, \DateTimeInterface $end, \DateTimeImmutable $nextBegin): \DateTimeImmutable

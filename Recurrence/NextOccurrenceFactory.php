@@ -17,8 +17,10 @@ use App\Entity\Timesheet;
  */
 final class NextOccurrenceFactory
 {
-    public function __construct(private readonly OccurrenceCalculator $calculator)
-    {
+    public function __construct(
+        private readonly OccurrenceCalculator $calculator,
+        private readonly DescriptionRenderer $descriptions = new DescriptionRenderer(),
+    ) {
     }
 
     /**
@@ -54,6 +56,13 @@ final class NextOccurrenceFactory
         $next->setBegin(\DateTime::createFromImmutable($nextBegin));
         $next->setEnd(\DateTime::createFromImmutable($nextEnd));
         $next->setDuration($nextEnd->getTimestamp() - $nextBegin->getTimestamp());
+
+        $descriptionTemplate = $settings->getDescriptionTemplate();
+        if ($descriptionTemplate !== null) {
+            $locale = $template->getUser()?->getLanguage() ?? 'en';
+            $periodEnd = $this->calculator->periodEnd($nextBegin, $interval, $unit);
+            $next->setDescription($this->descriptions->render($descriptionTemplate, $nextBegin, $periodEnd, $locale));
+        }
 
         return $next;
     }

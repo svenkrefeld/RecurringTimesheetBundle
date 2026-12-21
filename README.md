@@ -22,6 +22,21 @@ Kimai plugin for recurring timesheets. Mark a timesheet as *recurring*, choose a
 * Running entries (no end time) cannot be recurring.
 * Month/year steps never overflow: Jan 31 + 1 month = Feb 28, Feb 29 + 1 year = Feb 28.
 
+## Description of follow-up entries
+
+Optional field "Description of follow-up entries". If set, every generated entry gets this text as description, with placeholders for the period of that entry (from its begin to the day before the next occurrence):
+
+| Placeholder | Example (German user, "6 month" from 2026-07-01) |
+|---|---|
+| `{start}` | Juli 2026 |
+| `{end}` | Dezember 2026 |
+| `{start_date}` | 01.07.2026 |
+| `{end_date}` | 31.12.2026 |
+| `{month}` | Juli |
+| `{year}` | 2026 |
+
+Example: `{start} - {end}` gives "Juli 2026 - Dezember 2026", the next entry "Januar 2027 - Juni 2027". Line breaks are kept. Month names use the language of the entry's user. If the field is empty, the description is copied unchanged.
+
 ## Installation
 
 This plugin is compatible with the following Kimai releases:

@@ -26,6 +26,7 @@ final class RecurrenceSettings
         private readonly ?int $interval,
         private readonly ?RecurrenceUnit $unit,
         private readonly ?string $series,
+        private readonly ?string $descriptionTemplate = null,
     ) {
     }
 
@@ -34,12 +35,14 @@ final class RecurrenceSettings
         $recurring = self::rawValue($timesheet, RecurrenceUnit::META_RECURRING);
         $interval = self::parseInterval(self::rawValue($timesheet, RecurrenceUnit::META_INTERVAL));
         $series = self::rawValue($timesheet, RecurrenceUnit::META_SERIES);
+        $description = self::rawValue($timesheet, RecurrenceUnit::META_DESCRIPTION);
 
         return new self(
             \in_array($recurring, [true, 1, '1', 'true', 'yes', 'on'], true),
             $interval[0] ?? null,
             $interval[1] ?? null,
             (\is_string($series) && $series !== '') ? $series : null,
+            (\is_string($description) && $description !== '') ? $description : null,
         );
     }
 
@@ -92,6 +95,14 @@ final class RecurrenceSettings
     public function getSeries(): ?string
     {
         return $this->series;
+    }
+
+    /**
+     * Description template for generated entries (with placeholders), null if the description is copied unchanged.
+     */
+    public function getDescriptionTemplate(): ?string
+    {
+        return $this->descriptionTemplate;
     }
 
     /**

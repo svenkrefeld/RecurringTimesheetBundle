@@ -93,6 +93,41 @@ class NextOccurrenceFactoryTest extends TestCase
         self::assertTrue($template->isExported());
     }
 
+    public function testDescriptionTemplateRendersPeriodOfNewEntry(): void
+    {
+        $template = $this->createTemplate('2026-01-01 00:00:00', '2026-01-01 00:00:00', 'month', '6');
+        $template->setDescription('Januar 2026 - Juni 2026');
+        $template->getUser()?->setLanguage('de');
+        $template->setMetaField((new TimesheetMeta())->setName(RecurrenceUnit::META_DESCRIPTION)->setValue('{start} - {end}'));
+        $now = new \DateTimeImmutable('2026-12-22 05:00:00', new \DateTimeZone('Europe/Berlin'));
+        $factory = new NextOccurrenceFactory(new OccurrenceCalculator());
+
+        $next = $factory->create($template, RecurrenceSettings::fromTimesheet($template), $now);
+
+        self::assertNotNull($next);
+        self::assertSame('2026-07-01', $next->getBegin()?->format('Y-m-d'));
+        self::assertSame('Juli 2026 - Dezember 2026', $next->getDescription());
+        self::assertSame('Januar 2026 - Juni 2026', $template->getDescription(), 'template is untouched');
+
+        // the template text travels with the series, so the occurrence after the next one renders its own period
+        $nextSettings = RecurrenceSettings::fromTimesheet($next);
+        self::assertSame('{start} - {end}', $nextSettings->getDescriptionTemplate());
+        $afterNext = $factory->create($next, $nextSettings, new \DateTimeImmutable('2027-01-01 05:00:00', new \DateTimeZone('Europe/Berlin')));
+        self::assertNotNull($afterNext);
+        self::assertSame('Januar 2027 - Juni 2027', $afterNext->getDescription());
+    }
+
+    public function testWithoutDescriptionTemplateTheDescriptionIsCopied(): void
+    {
+        $template = $this->createTemplate('2026-09-13 09:00:00', '2026-09-13 09:15:00');
+        $template->setMetaField((new TimesheetMeta())->setName(RecurrenceUnit::META_DESCRIPTION)->setValue('  '));
+        $now = new \DateTimeImmutable('2026-09-14 00:05:00', new \DateTimeZone('Europe/Berlin'));
+
+        $next = (new NextOccurrenceFactory(new OccurrenceCalculator()))->create($template, RecurrenceSettings::fromTimesheet($template), $now);
+
+        self::assertSame('Daily standup', $next?->getDescription());
+    }
+
     public function testReturnsNullWhenNotDue(): void
     {
         $template = $this->createTemplate('2026-09-14 09:00:00', '2026-09-14 09:15:00', 'week');

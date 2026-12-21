@@ -14,6 +14,14 @@
         <source>recurring_timesheet.interval</source>
         <target>Wiederholen alle</target>
       </trans-unit>
+      <trans-unit id="recurring_timesheet.description" resname="recurring_timesheet.description">
+        <source>recurring_timesheet.description</source>
+        <target>Beschreibung für Folgeeinträge</target>
+      </trans-unit>
+      <trans-unit id="recurring_timesheet.description_help" resname="recurring_timesheet.description_help">
+        <source>recurring_timesheet.description_help</source>
+        <target>Optional. Wird als Beschreibung jedes erzeugten Eintrags verwendet, die Platzhalter beziehen sich auf dessen Zeitraum: {start} und {end} (Monat und Jahr, z. B. „Juli 2026“), {start_date} und {end_date} (vollständiges Datum), {month}, {year}. Beispiel: „{start} - {end}“. Leer lassen, um die Beschreibung unverändert zu übernehmen.</target>
+      </trans-unit>
       <trans-unit id="recurring_timesheet.unit.day" resname="recurring_timesheet.unit.day">
         <source>recurring_timesheet.unit.day</source>
         <target>Tag(e)</target>

@@ -1,10 +1,10 @@
-{# Shows the "Repeat every" row only while the "Recurring" switch is checked. Works for full pages and modal forms. #}
+{# Shows the "Repeat every" and "Description of follow-up entries" rows only while the "Recurring" switch is checked. Works for full pages and modal forms. #}
 <script id="recurring-timesheet-toggle">
 (function () {
     'use strict';
 
     var CHECKBOX = 'input[name$="[metaFields][recurring][value]"]';
-    var ROW = '[class*="_row_metaFields_recurring_interval"]';
+    var ROW = '[class*="_row_metaFields_recurring_interval"], [class*="_row_metaFields_recurring_description"]';
 
     function sync(checkbox) {
         var form = checkbox.form;

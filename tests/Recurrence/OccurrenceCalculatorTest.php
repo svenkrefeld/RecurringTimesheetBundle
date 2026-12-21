@@ -52,6 +52,17 @@ class OccurrenceCalculatorTest extends TestCase
         self::assertSame('Europe/Berlin', $result->getTimezone()->getName());
     }
 
+    public function testPeriodEnd(): void
+    {
+        $calculator = new OccurrenceCalculator();
+        $tz = new \DateTimeZone('Europe/Berlin');
+
+        self::assertSame('2026-12-31', $calculator->periodEnd(new \DateTimeImmutable('2026-07-01 00:00', $tz), 6, RecurrenceUnit::MONTH)->format('Y-m-d'));
+        self::assertSame('2027-12-31', $calculator->periodEnd(new \DateTimeImmutable('2027-01-01 00:00', $tz), 12, RecurrenceUnit::MONTH)->format('Y-m-d'));
+        self::assertSame('2026-11-28', $calculator->periodEnd(new \DateTimeImmutable('2026-10-29 09:00', $tz), 1, RecurrenceUnit::MONTH)->format('Y-m-d'));
+        self::assertSame('2026-09-20', $calculator->periodEnd(new \DateTimeImmutable('2026-09-14 09:00', $tz), 1, RecurrenceUnit::WEEK)->format('Y-m-d'));
+    }
+
     public function testNextBeginRejectsZeroInterval(): void
     {
         $this->expectException(\InvalidArgumentException::class);
